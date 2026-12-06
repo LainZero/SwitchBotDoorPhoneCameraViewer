@@ -5,5 +5,7 @@
   "ip_address": "192.168.0.xx",
   "port": 554,
   "mac_address": "<カメラの MAC アドレス (区切りなし)>",
-  "stream": "live1"
+  "stream": "live1",
+  "width": 1280,
+  "height": 720
 }

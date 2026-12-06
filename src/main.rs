@@ -14,7 +14,8 @@ fn main() -> eframe::Result<()> {
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_title("SwitchBot ドアホン カメラビューア")
-            .with_inner_size([960.0, 640.0])
+            // 1280x720 の映像 + ツールバーが収まるサイズ
+            .with_inner_size([1296.0, 800.0])
             .with_min_inner_size([480.0, 320.0]),
         ..Default::default()
     };
@@ -219,6 +220,14 @@ impl ViewerApp {
 
                         ui.label("ストリーム");
                         ui.text_edit_singleline(&mut edit.stream);
+                        ui.end_row();
+
+                        ui.label("解像度");
+                        ui.horizontal(|ui| {
+                            ui.add(egui::DragValue::new(&mut edit.width).range(16..=7680));
+                            ui.label("×");
+                            ui.add(egui::DragValue::new(&mut edit.height).range(16..=4320));
+                        });
                         ui.end_row();
 
                         ui.label("トークン");

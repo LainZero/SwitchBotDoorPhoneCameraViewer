@@ -20,6 +20,10 @@ pub struct Config {
     pub mac_address: String,
     /// ストリーム名 (例: live1)
     pub stream: String,
+    /// 表示する映像の幅 (デコード後にこの解像度へ変換する)
+    pub width: u32,
+    /// 表示する映像の高さ
+    pub height: u32,
 }
 
 impl Default for Config {
@@ -32,6 +36,8 @@ impl Default for Config {
             port: 554,
             mac_address: String::new(),
             stream: "live1".to_string(),
+            width: 1280,
+            height: 720,
         }
     }
 }
