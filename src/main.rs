@@ -11,12 +11,15 @@ use config::Config;
 use stream::{Shared, Status, StreamWorker};
 
 fn main() -> eframe::Result<()> {
+    let icon = eframe::icon_data::from_png_bytes(include_bytes!("../assets/icon.png"))
+        .expect("埋め込みアイコンが不正です");
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_title("SwitchBot ドアホン カメラビューア")
             // 1280x720 の映像 + ツールバーが収まるサイズ
             .with_inner_size([1296.0, 800.0])
-            .with_min_inner_size([480.0, 320.0]),
+            .with_min_inner_size([480.0, 320.0])
+            .with_icon(icon),
         ..Default::default()
     };
     eframe::run_native(
