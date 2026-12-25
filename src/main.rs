@@ -6,6 +6,7 @@ mod stream;
 use std::sync::{Arc, Mutex};
 
 use eframe::egui;
+use windows_sys::{Win32::System::Threading::CreateMutexW, w};
 
 use config::Config;
 use stream::{Shared, Status, StreamWorker};
@@ -17,6 +18,7 @@ const WINDOW_TITLE: &str = concat!(
 );
 
 fn main() -> eframe::Result<()> {
+    mark_running();
     let icon = eframe::icon_data::from_png_bytes(include_bytes!("../assets/icon.png"))
         .expect("埋め込みアイコンが不正です");
     let options = eframe::NativeOptions {
@@ -33,6 +35,19 @@ fn main() -> eframe::Result<()> {
         options,
         Box::new(|cc| Ok(Box::new(ViewerApp::new(cc)))),
     )
+}
+
+/// 起動中であることをインストーラーに知らせる名前付きミューテックスを作る。
+/// 名前は installer/setup.iss の AppMutex と合わせること。
+fn mark_running() {
+    // ハンドルは閉じず、プロセスの終了時に OS に解放させる
+    unsafe {
+        CreateMutexW(
+            std::ptr::null(),
+            0,
+            w!("SwitchBotDoorPhoneCameraViewer_Running"),
+        )
+    };
 }
 
 /// Windows のシステムフォントから日本語フォントを読み込む
